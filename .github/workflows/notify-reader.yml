@@ -1,0 +1,16 @@
+# テキストが変わったら、Apographa-reader にビルドとデプロイをさせる。
+name: Notify reader
+
+on:
+  push:
+    branches: [main]
+    paths: ['texts/**']
+  workflow_dispatch:
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api repos/pithos-day/Apographa-reader/dispatches -f event_type=apographa-updated
+        env:
+          GH_TOKEN: ${{ secrets.READER_DISPATCH_TOKEN }}
